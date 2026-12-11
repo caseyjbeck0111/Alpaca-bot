@@ -15,19 +15,20 @@ jobs:
   trade:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Run bot
+        shell: bash
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.trade }}" = "true" ]; then
-            python bot.py --trade | tee out.txt
+            python -u bot.py --trade 2>&1 | tee out.txt
           else
-            python bot.py | tee out.txt
+            python -u bot.py 2>&1 | tee out.txt
           fi
           { echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
