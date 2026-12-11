@@ -3,7 +3,7 @@ name: Weekly trade
 on:
   schedule:
     # Mondays 15:00 UTC = 10:00 New York in winter, 11:00 in summer
-    - cron: "0 15 * * 1"
+    - cron: "0 15 * * 1-5"
   workflow_dispatch:
     inputs:
       trade:
