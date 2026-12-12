@@ -13,7 +13,8 @@ EXCHANGES = {"NYSE", "NASDAQ", "AMEX", "ARCA", "BATS"}
 FUND_NAME = re.compile(
     r"\bETF\b|\bETN\b|\b[1-9](\.\d+)?X\b|\bDaily\b|Leveraged|Inverse|\bFund\b|Trust Units|"
     r"iShares|SPDR|ProShares|Direxion|Invesco|Vanguard|WisdomTree|Global X|Tradr|Defiance|"
-    r"GraniteShares|YieldMax|Roundhill|T-Rex|MicroSectors|VanEck|Schwab|First Trust",
+    r"GraniteShares|YieldMax|Roundhill|T-Rex|MicroSectors|VanEck|Schwab|First Trust|"
+    r"Acquisition Corp|\bUnits?\b|Warrants?|\bRights?\b|Preferred|Depositary Shares, each|Notes due",
     re.IGNORECASE)
 
 _session = requests.Session()
