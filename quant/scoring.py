@@ -13,12 +13,14 @@ returns the stock tracked most closely over the last 60 days.
 import numpy as np
 import pandas as pd
 
+from quant import config
+
 SECTOR_ETFS = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC"]
 DEFAULT_WEIGHTS = {"stretch": 0.25, "rs": 0.25, "volume": 0.25, "compression": 0.25}
 
 MIN_PRICE = 5.0
 MIN_DOLLAR_VOLUME = 5_000_000   # 20-day average, to skip illiquid names
-ENTRY_SCORE = 72
+ENTRY_SCORE = config.ENTRY_SCORE
 
 
 def _wide(bars, field):
@@ -76,7 +78,7 @@ def score(bars, weights=None):
     })
     df = df[(df.close >= MIN_PRICE) & (df.dollar_volume_20d >= MIN_DOLLAR_VOLUME)]
     df = df.dropna(subset=["atr_stretch_50sma", "ret20", "green_red_vol_ratio", "range_compression"])
-    df = df[~df.index.isin(SECTOR_ETFS + ["SPY"])]
+    df = df[~df.index.isin(SECTOR_ETFS + ["SPY", "QQQ", "VIXY", "VIXM"])]
 
     sector, fit = assign_sectors(c, list(df.index))
     df["sector_etf"], df["sector_fit"] = sector, fit
@@ -97,6 +99,8 @@ def score(bars, weights=None):
         "volume": _pct_rank(-df.green_red_vol_ratio),
         "compression": tight,
     })
+    for k in long_p:
+        df[f"pl_{k}"], df[f"ps_{k}"] = long_p[k], short_p[k]
     df["long_score"] = sum(long_p[k] * w[k] for k in w) / sum(w.values())
     df["short_score"] = sum(short_p[k] * w[k] for k in w) / sum(w.values())
 
