@@ -124,15 +124,19 @@ def pillar_pf(trades, entries):
     return out, len(rows)
 
 
+IC_NOISE = 0.01        # rank correlations below this are indistinguishable from noise
+LEARN_SHARE = 0.25     # learned weights only nudge the defaults; defaults keep 75%
+
+
 def blend(ic, pf):
-    raw_ic = {k: max(ic.get(k, 0), 0) for k in PILLARS}
+    raw_ic = {k: max(ic.get(k, 0) - IC_NOISE, 0) for k in PILLARS}
     total = sum(raw_ic.values())
     ic_w = {k: raw_ic[k] / total for k in PILLARS} if total > 0 else dict(DEFAULT)
-    w = {k: 0.5 * DEFAULT[k] + 0.5 * ic_w[k] for k in PILLARS}
+    w = {k: (1 - LEARN_SHARE) * DEFAULT[k] + LEARN_SHARE * ic_w[k] for k in PILLARS}
     if pf:
         pf_total = sum(pf.values())
         pf_w = {k: pf[k] / pf_total for k in PILLARS}
-        w = {k: 0.5 * w[k] + 0.5 * pf_w[k] for k in PILLARS}
+        w = {k: (1 - LEARN_SHARE) * DEFAULT[k] + LEARN_SHARE * (0.5 * ic_w[k] + 0.5 * pf_w[k]) for k in PILLARS}
     w = {k: max(0.10, v) for k, v in w.items()}
     s = sum(w.values())
     return {k: round(v / s, 4) for k, v in w.items()}
