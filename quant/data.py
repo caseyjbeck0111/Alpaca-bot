@@ -1,5 +1,6 @@
 """Alpaca market-data helpers: asset universe and daily bars, rate-limited."""
 import os
+import re
 import time
 
 import pandas as pd
@@ -8,6 +9,12 @@ import requests
 TRADING = os.environ.get("APCA_BASE_URL", "https://paper-api.alpaca.markets")
 DATA = "https://data.alpaca.markets"
 EXCHANGES = {"NYSE", "NASDAQ", "AMEX", "ARCA", "BATS"}
+# Funds and leveraged products are not stocks; keep them out of the scan.
+FUND_NAME = re.compile(
+    r"\bETF\b|\bETN\b|\b[1-9](\.\d+)?X\b|\bDaily\b|Leveraged|Inverse|\bFund\b|Trust Units|"
+    r"iShares|SPDR|ProShares|Direxion|Invesco|Vanguard|WisdomTree|Global X|Tradr|Defiance|"
+    r"GraniteShares|YieldMax|Roundhill|T-Rex|MicroSectors|VanEck|Schwab|First Trust",
+    re.IGNORECASE)
 
 _session = requests.Session()
 _last_call = [0.0]
@@ -44,7 +51,7 @@ def universe():
          "shortable": a.get("shortable", False), "easy_to_borrow": a.get("easy_to_borrow", False)}
         for a in assets
         if a["tradable"] and a["exchange"] in EXCHANGES and "." not in a["symbol"]
-        and "/" not in a["symbol"]
+        and "/" not in a["symbol"] and not FUND_NAME.search(a.get("name", ""))
     ]
     return pd.DataFrame(rows).set_index("symbol")
 
