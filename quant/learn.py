@@ -132,7 +132,9 @@ def blend(ic, pf):
     raw_ic = {k: max(ic.get(k, 0) - IC_NOISE, 0) for k in PILLARS}
     total = sum(raw_ic.values())
     ic_w = {k: raw_ic[k] / total for k in PILLARS} if total > 0 else dict(DEFAULT)
-    w = {k: (1 - LEARN_SHARE) * DEFAULT[k] + LEARN_SHARE * ic_w[k] for k in PILLARS}
+    # confidence grows with the total signal: a weak 40-day reading earns little say
+    share = LEARN_SHARE * min(1.0, total / 0.05)
+    w = {k: (1 - share) * DEFAULT[k] + share * ic_w[k] for k in PILLARS}
     if pf:
         pf_total = sum(pf.values())
         pf_w = {k: pf[k] / pf_total for k in PILLARS}
