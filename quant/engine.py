@@ -194,12 +194,13 @@ class Engine:
             if qty < 1:
                 log(f"skip {sym}: position size rounds to 0")
                 continue
+            # use the quote only if it agrees with the last trade (within 0.5%)
+            quote = float(q.get("ap" if side == "long" else "bp") or 0)
+            ref = quote if quote and abs(quote / last - 1) <= 0.005 else last
             if side == "long":
-                ref = float(q.get("ap") or 0) or last
                 limit = round(ref * (1 + config.ENTRY_SLIPPAGE), 2)
                 stop = round(limit - stop_dist, 2)
             else:
-                ref = float(q.get("bp") or 0) or last
                 limit = round(ref * (1 - config.ENTRY_SLIPPAGE), 2)
                 stop = round(limit + stop_dist, 2)
             o = self.act(
@@ -207,7 +208,7 @@ class Engine:
                 f"(score {score:.0f}, stop {stop}, ~${qty * limit:,.0f})",
                 broker.submit, "E", symbol=sym, qty=qty, side="buy" if side == "long" else "sell",
                 type="limit", limit_price=limit, time_in_force="day")
-            placed.append({"order": o, "symbol": sym, "side": side, "stop": stop})
+            placed.append({"order": o, "symbol": sym, "side": side, "stop_dist": stop_dist})
             budget -= qty * limit
         if not placed:
             log("No entries passed the checks.")
@@ -253,10 +254,12 @@ class Engine:
                 o = broker.order(o["id"])
             filled = int(float(o["filled_qty"] or 0))
             if filled:
+                fill = float(o["filled_avg_price"])
                 side = "sell" if p["side"] == "long" else "buy"
-                self.act(f"stop {side} {filled} {p['symbol']} at {p['stop']} (GTC)", broker.submit,
-                         "S", symbol=p["symbol"], qty=filled, side=side, type="stop",
-                         stop_price=p["stop"], time_in_force="gtc")
+                stop = round(fill - p["stop_dist"] if p["side"] == "long" else fill + p["stop_dist"], 2)
+                self.act(f"stop {side} {filled} {p['symbol']} at {stop} (filled {fill:.2f}, GTC)",
+                         broker.submit, "S", symbol=p["symbol"], qty=filled, side=side, type="stop",
+                         stop_price=stop, time_in_force="gtc")
             else:
                 log(f"{p['symbol']}: not filled")
 
