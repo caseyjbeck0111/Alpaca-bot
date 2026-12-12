@@ -11,13 +11,14 @@ from quant import data, scoring
 OUT = "out"
 
 
-def main(limit=None):
-    os.makedirs(OUT, exist_ok=True)
+def build(limit=None, extra=()):
+    """Fetch bars and score the market. Returns (scores, bars, universe)."""
     uni = data.universe()
-    symbols = sorted(set(uni.index) | set(scoring.SECTOR_ETFS) | {"SPY"})
+    base = sorted(set(uni.index))
     if limit:
-        symbols = symbols[:limit] + [s for s in scoring.SECTOR_ETFS + ["SPY"] if s not in symbols[:limit]]
-    print(f"Universe: {len(uni):,} tradable symbols; fetching {len(symbols):,}", flush=True)
+        base = base[:limit]
+    symbols = sorted(set(base) | set(scoring.SECTOR_ETFS) | {"SPY"} | set(extra))
+    print(f"Universe: {len(uni):,} tradable stocks; fetching {len(symbols):,}", flush=True)
 
     start = (date.today() - timedelta(days=130)).isoformat()
     bars = data.daily_bars(symbols, start)
@@ -25,6 +26,12 @@ def main(limit=None):
 
     df = scoring.score(bars).join(uni[["name", "shortable", "easy_to_borrow"]], how="left")
     df.loc[(df.setup == "WEAK_TREND") & ~df.easy_to_borrow.fillna(False).astype(bool), "setup"] = ""
+    return df, bars, uni
+
+
+def main(limit=None):
+    os.makedirs(OUT, exist_ok=True)
+    df, bars, _ = build(limit)
     df.sort_values("long_score", ascending=False).to_csv(f"{OUT}/scores.csv")
 
     cols = ["name", "close", "sector_etf", "atr_stretch_50sma", "rs20_vs_sector",

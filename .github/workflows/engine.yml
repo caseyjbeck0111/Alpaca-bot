@@ -1,0 +1,44 @@
+name: Trading engine
+
+on:
+  schedule:
+    # Weekdays 15:07 UTC = 10:07am New York (11:07am in summer)
+    - cron: "7 15 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "preview = show only; trade = place orders; flatten = close all engine positions"
+        type: choice
+        options: [preview, trade, flatten]
+        default: preview
+
+concurrency:
+  group: engine
+  cancel-in-progress: false
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run engine
+        shell: bash
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          QUANT_AUTOPILOT: ${{ vars.QUANT_AUTOPILOT }}
+        run: |
+          case "${{ github.event_name }}:${{ inputs.action }}" in
+            schedule:*|*:trade) flag=--trade ;;
+            *:flatten)          flag=--flatten ;;
+            *)                  flag= ;;
+          esac
+          python -u -m quant.engine $flag
+      - if: always()
+        run: cat out/engine.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
