@@ -36,9 +36,9 @@
   "swing_trades_used": 0,
   "updated": "2026-12-11",
   "weights": {
-    "compression": 0.125,
-    "rs": 0.4427,
-    "stretch": 0.2339,
-    "volume": 0.1983
+    "compression": 0.1875,
+    "rs": 0.4375,
+    "stretch": 0.1875,
+    "volume": 0.1875
   }
 }
