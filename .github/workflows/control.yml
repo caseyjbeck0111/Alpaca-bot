@@ -1,7 +1,6 @@
 name: Control
 
 on:
-  schedule:
   workflow_dispatch:
     inputs:
       action:
