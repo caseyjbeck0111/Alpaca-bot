@@ -57,13 +57,13 @@ def universe():
     return pd.DataFrame(rows).set_index("symbol")
 
 
-def daily_bars(symbols, start, batch=200, log_every=10):
+def daily_bars(symbols, start, batch=200, log_every=10, feed="sip"):
     """Adjusted daily OHLCV for many symbols. Returns long DataFrame."""
     out = []
     batches = [symbols[i:i + batch] for i in range(0, len(symbols), batch)]
     for n, chunk in enumerate(batches, 1):
         params = {"symbols": ",".join(chunk), "timeframe": "1Day", "start": start,
-                  "adjustment": "all", "feed": "sip", "limit": 10000}
+                  "adjustment": "all", "feed": feed, "limit": 10000}
         while True:
             body = get(f"{DATA}/v2/stocks/bars", params)
             for sym, bars in (body.get("bars") or {}).items():

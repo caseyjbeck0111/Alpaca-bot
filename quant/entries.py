@@ -11,9 +11,12 @@ def run(ctx):
         return ctx.log("autopilot OFF: no new entries")
     if ctx.blocked:
         return ctx.log("circuit breaker: no new entries")
-    swing(ctx)
-    widenet(ctx)
-    options(ctx)
+    # each scanner is isolated: a failure in one must not stop the others
+    for name, fn in (("swing", swing), ("widenet", widenet), ("options", options)):
+        try:
+            fn(ctx)
+        except Exception as e:
+            ctx.log(f"{name} scan error, skipped this pass: {e}")
 
 
 def budget(ctx):

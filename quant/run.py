@@ -36,11 +36,14 @@ def session(until="16:10"):
     end = when.now().replace(hour=int(hh), minute=int(mm), second=0, microsecond=0)
     start, tick = time.time(), 0
     while True:
-        ctx.autopilot = state.autopilot()          # live switch: read from GitHub each minute
-        ctx.refresh()
-        guard.run(ctx)
-        if tick % 5 == 0:
-            entries.run(ctx)
+        try:
+            ctx.autopilot = state.autopilot()      # live switch: read from GitHub each minute
+            ctx.refresh()
+            guard.run(ctx)
+            if tick % 5 == 0:
+                entries.run(ctx)
+        except Exception as e:                     # a transient API error must not end protection
+            ctx.log(f"loop error, retrying next minute: {e}")
         tick += 1
         if when.now() >= end or not ctx.trade:
             break

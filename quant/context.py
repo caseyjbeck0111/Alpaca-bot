@@ -2,9 +2,9 @@
 import math
 import os
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
-from quant import broker, config, earnings, macro, scan, scoring, state, when
+from quant import broker, config, data, earnings, macro, scan, scoring, state, when
 
 
 def occ_parse(sym):
@@ -61,6 +61,16 @@ class Context:
         self.closes, self.highs, self.lows, self.vols = piv("close"), piv("high"), piv("low"), piv("volume")
         self.atr = scoring._atr(self.highs, self.lows, self.closes, 14).iloc[-1]
         self.avgvol = self.vols.iloc[-20:].mean()
+        # Today's snapshot volume comes from the IEX feed (free plan), which carries a small
+        # fraction of consolidated volume. Compare it with IEX history, never with SIP history.
+        self.avgvol_iex = None
+        try:
+            since = (date.today() - timedelta(days=40)).isoformat()
+            iex = data.daily_bars(list(self.scores.index), since, feed="iex", log_every=50)
+            self.avgvol_iex = iex.sort_values("date").groupby("symbol")["volume"].apply(
+                lambda v: v.tail(20).mean())
+        except Exception as e:
+            self.log(f"IEX volume history unavailable ({e}); volume checks will block entries")
         self.hv20 = self.closes.pct_change().iloc[-20:].std() * math.sqrt(252)
         self.earnings = earnings.upcoming()
         self.iv_history = state.load("iv_history")
@@ -140,7 +150,9 @@ class Context:
 
     def rvol(self, sym, day_volume):
         """Today's volume vs the 20-day average, adjusted for time of day."""
-        avg = float(self.avgvol.get(sym, 0) or 0)
+        if self.avgvol_iex is None:
+            return 0.0
+        avg = float(self.avgvol_iex.get(sym, 0) or 0)
         if not avg:
             return 0.0
         t = when.now()
