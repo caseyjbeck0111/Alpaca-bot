@@ -1,0 +1,66 @@
+[
+  {
+    "bucket": "SWL",
+    "date": "2026-12-14",
+    "pillars": {
+      "pl_compression": 94.5772,
+      "pl_rs": 89.6473,
+      "pl_stretch": 78.361,
+      "pl_volume": 91.0125,
+      "ps_compression": 94.5772,
+      "ps_rs": 10.3906,
+      "ps_stretch": 0.0,
+      "ps_volume": 9.0254
+    },
+    "side": "long",
+    "symbol": "WSE"
+  },
+  {
+    "bucket": "SWL",
+    "date": "2026-12-14",
+    "pillars": {
+      "pl_compression": 95.2218,
+      "pl_rs": 96.8525,
+      "pl_stretch": 70.3867,
+      "pl_volume": 81.6079,
+      "ps_compression": 95.2218,
+      "ps_rs": 3.1854,
+      "ps_stretch": 0.0,
+      "ps_volume": 18.43
+    },
+    "side": "long",
+    "symbol": "EMBC"
+  },
+  {
+    "bucket": "SWL",
+    "date": "2026-12-14",
+    "pillars": {
+      "pl_compression": 55.821,
+      "pl_rs": 93.9325,
+      "pl_stretch": 95.1609,
+      "pl_volume": 86.7273,
+      "ps_compression": 55.821,
+      "ps_rs": 6.1054,
+      "ps_stretch": 4.8391,
+      "ps_volume": 13.3106
+    },
+    "side": "long",
+    "symbol": "DBX"
+  },
+  {
+    "bucket": "SWS",
+    "date": "2026-12-14",
+    "pillars": {
+      "pl_compression": 93.4395,
+      "pl_rs": 9.215,
+      "pl_stretch": 11.1051,
+      "pl_volume": 20.9329,
+      "ps_compression": 93.4395,
+      "ps_rs": 90.8229,
+      "ps_stretch": 88.8949,
+      "ps_volume": 79.105
+    },
+    "side": "short",
+    "symbol": "TDAY"
+  }
+]
