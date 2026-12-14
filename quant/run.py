@@ -13,7 +13,7 @@ import os
 import sys
 import time
 
-from quant import broker, config, entries, guard, learn, notify, report, state, when
+from quant import broker, config, entries, guard, learn, macro, notify, report, state, when
 from quant.context import Context
 
 JOB = sys.argv[1] if len(sys.argv) > 1 else "preview"
