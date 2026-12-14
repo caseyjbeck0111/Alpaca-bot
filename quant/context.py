@@ -162,12 +162,10 @@ class Context:
         return day_volume / (avg * max(frac, 0.02))
 
     def iv_rank(self, underlying, iv):
+        """IV rank against our own stored readings. None until 60 readings exist:
+        a stand-in (such as IV vs realized vol) cannot enforce the 65% IV-rank rule."""
         hist = [x[1] for x in self.iv_history.get(underlying, [])]
-        if len(hist) >= 60:
-            lo, hi = min(hist + [iv]), max(hist + [iv])
-            return 100 * (iv - lo) / (hi - lo) if hi > lo else 50, "IV rank"
-        hv = float(self.hv20.get(underlying, 0) or 0)
-        if not hv:
-            return 50, "no history"
-        # proxy until a year of IV history exists: IV relative to realized vol
-        return max(0, min(100, (iv / hv - 0.8) / 0.8 * 100)), "IV/HV proxy"
+        if len(hist) < 60:
+            return None, f"{len(hist)}/60 IV readings"
+        lo, hi = min(hist + [iv]), max(hist + [iv])
+        return (100 * (iv - lo) / (hi - lo) if hi > lo else 50), "IV rank"

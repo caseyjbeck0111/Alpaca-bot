@@ -246,7 +246,9 @@ def choose_contract(ctx, und, bucket, price):
         if not iv or not math.isfinite(iv):
             continue
         ivr, how = ctx.iv_rank(und, iv)
-        ctx.iv_seen[und] = iv
+        ctx.iv_seen[und] = iv              # always record, so the history builds up
+        if ivr is None:
+            return f"off until IV history builds ({how}); the 65% IV-rank rule needs 60 readings"
         if ivr > config.OPT_MAX_IV_RANK:
             return f"implied volatility too high ({how} {ivr:.0f})"
         return c["symbol"], ask, bid, iv, ivr, how
