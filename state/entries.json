@@ -62,5 +62,101 @@
     },
     "side": "short",
     "symbol": "TDAY"
+  },
+  {
+    "bucket": "SWL",
+    "date": "2026-12-15",
+    "pillars": {
+      "pl_compression": 91.4231,
+      "pl_rs": 53.9658,
+      "pl_stretch": 99.8752,
+      "pl_volume": 95.6736,
+      "ps_compression": 91.4231,
+      "ps_rs": 46.0721,
+      "ps_stretch": 0.1248,
+      "ps_volume": 4.3643
+    },
+    "side": "long",
+    "symbol": "TTD"
+  },
+  {
+    "bucket": "WNS",
+    "date": "2026-12-15",
+    "pillars": {
+      "pl_compression": 9.2979,
+      "pl_rs": 42.277,
+      "pl_stretch": 0.0,
+      "pl_volume": 18.4061,
+      "ps_compression": 9.2979,
+      "ps_rs": 57.7609,
+      "ps_stretch": 0.0,
+      "ps_volume": 81.6319
+    },
+    "side": "short",
+    "symbol": "PFE"
+  },
+  {
+    "bucket": "SWL",
+    "date": "2026-12-15",
+    "pillars": {
+      "pl_compression": 66.0721,
+      "pl_rs": 81.518,
+      "pl_stretch": 92.6375,
+      "pl_volume": 91.6888,
+      "ps_compression": 66.0721,
+      "ps_rs": 18.5199,
+      "ps_stretch": 0.0,
+      "ps_volume": 8.3491
+    },
+    "side": "long",
+    "symbol": "KLAR"
+  },
+  {
+    "bucket": "SWL",
+    "date": "2026-12-15",
+    "pillars": {
+      "pl_compression": 98.1784,
+      "pl_rs": 99.7343,
+      "pl_stretch": 44.6177,
+      "pl_volume": 98.0645,
+      "ps_compression": 98.1784,
+      "ps_rs": 0.3036,
+      "ps_stretch": 0.0,
+      "ps_volume": 1.9734
+    },
+    "side": "long",
+    "symbol": "SMMT"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-15",
+    "pillars": {
+      "pl_compression": 55.8634,
+      "pl_rs": 32.8273,
+      "pl_stretch": 0.0,
+      "pl_volume": 56.4706,
+      "ps_compression": 55.8634,
+      "ps_rs": 67.2106,
+      "ps_stretch": 45.3864,
+      "ps_volume": 43.5674
+    },
+    "side": "long",
+    "symbol": "ORCL"
+  },
+  {
+    "bucket": "SWS",
+    "date": "2026-12-15",
+    "pillars": {
+      "pl_compression": 97.1917,
+      "pl_rs": 1.6698,
+      "pl_stretch": 0.0,
+      "pl_volume": 26.186,
+      "ps_compression": 97.1917,
+      "ps_rs": 98.3681,
+      "ps_stretch": 68.8616,
+      "ps_volume": 73.852
+    },
+    "side": "short",
+    "symbol": "VSXY"
   }
 ]
