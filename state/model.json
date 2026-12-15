@@ -1,9 +1,9 @@
 {
   "pillar_ic_40d": {
-    "compression": -0.0103,
-    "rs": 0.0267,
-    "stretch": 0.0092,
-    "volume": 0.0062
+    "compression": -0.01,
+    "rs": 0.0258,
+    "stretch": 0.0094,
+    "volume": 0.0121
   },
   "pillar_pf_swing": null,
   "probe": {},
@@ -34,11 +34,11 @@
     }
   },
   "swing_trades_used": 0,
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "weights": {
-    "compression": 0.2291,
-    "rs": 0.3128,
-    "stretch": 0.2291,
-    "volume": 0.2291
+    "compression": 0.2277,
+    "rs": 0.3065,
+    "stretch": 0.2277,
+    "volume": 0.2382
   }
 }
