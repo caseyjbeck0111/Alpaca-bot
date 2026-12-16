@@ -158,5 +158,53 @@
     },
     "side": "short",
     "symbol": "VSXY"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-16",
+    "pillars": {
+      "pl_compression": 77.2104,
+      "pl_rs": 28.5442,
+      "pl_stretch": 0.0,
+      "pl_volume": 68.1784,
+      "ps_compression": 77.2104,
+      "ps_rs": 71.4939,
+      "ps_stretch": 0.0,
+      "ps_volume": 31.8598
+    },
+    "side": "long",
+    "symbol": "SNDK"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-16",
+    "pillars": {
+      "pl_compression": 86.1662,
+      "pl_rs": 22.218,
+      "pl_stretch": 0.0,
+      "pl_volume": 34.9085,
+      "ps_compression": 86.1662,
+      "ps_rs": 77.8201,
+      "ps_stretch": 36.2432,
+      "ps_volume": 65.1296
+    },
+    "side": "long",
+    "symbol": "CRWV"
+  },
+  {
+    "bucket": "WNS",
+    "date": "2026-12-16",
+    "pillars": {
+      "pl_compression": 3.3155,
+      "pl_rs": 29.2683,
+      "pl_stretch": 0.0,
+      "pl_volume": 14.8628,
+      "ps_compression": 3.3155,
+      "ps_rs": 70.7698,
+      "ps_stretch": 0.0,
+      "ps_volume": 85.1753
+    },
+    "side": "short",
+    "symbol": "PFE"
   }
 ]
