@@ -206,5 +206,69 @@
     },
     "side": "short",
     "symbol": "PFE"
+  },
+  {
+    "bucket": "SWL",
+    "date": "2026-12-17",
+    "pillars": {
+      "pl_compression": 74.4875,
+      "pl_rs": 81.8527,
+      "pl_stretch": 96.6696,
+      "pl_volume": 85.1557,
+      "ps_compression": 74.4875,
+      "ps_rs": 18.1853,
+      "ps_stretch": 0.0,
+      "ps_volume": 14.8823
+    },
+    "side": "long",
+    "symbol": "BN"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-17",
+    "pillars": {
+      "pl_compression": 68.8686,
+      "pl_rs": 11.6553,
+      "pl_stretch": 0.0,
+      "pl_volume": 66.9704,
+      "ps_compression": 68.8686,
+      "ps_rs": 88.3827,
+      "ps_stretch": 0.0,
+      "ps_volume": 33.0676
+    },
+    "side": "long",
+    "symbol": "IREN"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-17",
+    "pillars": {
+      "pl_compression": 85.5733,
+      "pl_rs": 72.855,
+      "pl_stretch": 0.0,
+      "pl_volume": 54.8975,
+      "ps_compression": 85.5733,
+      "ps_rs": 27.183,
+      "ps_stretch": 0.0,
+      "ps_volume": 45.1405
+    },
+    "side": "long",
+    "symbol": "INTC"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-17",
+    "pillars": {
+      "pl_compression": 53.0752,
+      "pl_rs": 80.7517,
+      "pl_stretch": 26.8682,
+      "pl_volume": 52.126,
+      "ps_compression": 53.0752,
+      "ps_rs": 19.2863,
+      "ps_stretch": 73.1318,
+      "ps_volume": 47.9119
+    },
+    "side": "long",
+    "symbol": "CRWV"
   }
 ]
