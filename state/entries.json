@@ -334,5 +334,21 @@
     },
     "side": "long",
     "symbol": "CCL"
+  },
+  {
+    "bucket": "SWS",
+    "date": "2026-12-18",
+    "pillars": {
+      "pl_compression": 50.1694,
+      "pl_rs": 3.3873,
+      "pl_stretch": 0.0,
+      "pl_volume": 10.764,
+      "ps_compression": 50.1694,
+      "ps_rs": 96.6504,
+      "ps_stretch": 99.7706,
+      "ps_volume": 89.2736
+    },
+    "side": "short",
+    "symbol": "SHOE"
   }
 ]
