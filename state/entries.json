@@ -270,5 +270,69 @@
     },
     "side": "long",
     "symbol": "CRWV"
+  },
+  {
+    "bucket": "SWS",
+    "date": "2026-12-18",
+    "pillars": {
+      "pl_compression": 91.5312,
+      "pl_rs": 8.3176,
+      "pl_stretch": 0.0,
+      "pl_volume": 42.9868,
+      "ps_compression": 91.5312,
+      "ps_rs": 91.7202,
+      "ps_stretch": 97.0578,
+      "ps_volume": 57.051
+    },
+    "side": "short",
+    "symbol": "SHLS"
+  },
+  {
+    "bucket": "WNS",
+    "date": "2026-12-18",
+    "pillars": {
+      "pl_compression": 66.465,
+      "pl_rs": 10.1323,
+      "pl_stretch": 0.0,
+      "pl_volume": 79.9622,
+      "ps_compression": 66.465,
+      "ps_rs": 89.9055,
+      "ps_stretch": 0.0,
+      "ps_volume": 20.0756
+    },
+    "side": "short",
+    "symbol": "SNDK"
+  },
+  {
+    "bucket": "WNS",
+    "date": "2026-12-18",
+    "pillars": {
+      "pl_compression": 26.5028,
+      "pl_rs": 83.2514,
+      "pl_stretch": 41.015,
+      "pl_volume": 58.9036,
+      "ps_compression": 26.5028,
+      "ps_rs": 16.7864,
+      "ps_stretch": 58.985,
+      "ps_volume": 41.1342
+    },
+    "side": "short",
+    "symbol": "MU"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-18",
+    "pillars": {
+      "pl_compression": 13.9887,
+      "pl_rs": 83.0246,
+      "pl_stretch": 41.2821,
+      "pl_volume": 83.9319,
+      "ps_compression": 13.9887,
+      "ps_rs": 17.0132,
+      "ps_stretch": 0.0,
+      "ps_volume": 16.1059
+    },
+    "side": "long",
+    "symbol": "CCL"
   }
 ]
