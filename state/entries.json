@@ -350,5 +350,53 @@
     },
     "side": "short",
     "symbol": "SHOE"
+  },
+  {
+    "bucket": "WNS",
+    "date": "2026-12-21",
+    "pillars": {
+      "pl_compression": 70.0075,
+      "pl_rs": 45.5497,
+      "pl_stretch": 0.0,
+      "pl_volume": 65.7442,
+      "ps_compression": 70.0075,
+      "ps_rs": 54.4877,
+      "ps_stretch": 0.0,
+      "ps_volume": 34.2932
+    },
+    "side": "short",
+    "symbol": "SNDK"
+  },
+  {
+    "bucket": "SWL",
+    "date": "2026-12-21",
+    "pillars": {
+      "pl_compression": 85.6021,
+      "pl_rs": 79.8803,
+      "pl_stretch": 88.331,
+      "pl_volume": 93.5677,
+      "ps_compression": 85.6021,
+      "ps_rs": 20.1571,
+      "ps_stretch": 0.0,
+      "ps_volume": 6.4697
+    },
+    "side": "long",
+    "symbol": "CHYM"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-21",
+    "pillars": {
+      "pl_compression": 29.8055,
+      "pl_rs": 92.8945,
+      "pl_stretch": 74.5404,
+      "pl_volume": 76.2528,
+      "ps_compression": 29.8055,
+      "ps_rs": 7.1429,
+      "ps_stretch": 0.0,
+      "ps_volume": 23.7846
+    },
+    "side": "long",
+    "symbol": "RIVN"
   }
 ]
