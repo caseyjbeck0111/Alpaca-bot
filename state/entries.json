@@ -398,5 +398,37 @@
     },
     "side": "long",
     "symbol": "RIVN"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-22",
+    "pillars": {
+      "pl_compression": 81.8794,
+      "pl_rs": 1.7222,
+      "pl_stretch": 0.0,
+      "pl_volume": 28.304,
+      "ps_compression": 81.8794,
+      "ps_rs": 98.3152,
+      "ps_stretch": 0.0,
+      "ps_volume": 71.7334
+    },
+    "side": "long",
+    "symbol": "USAR"
+  },
+  {
+    "bucket": "WNS",
+    "date": "2026-12-22",
+    "pillars": {
+      "pl_compression": 39.4609,
+      "pl_rs": 4.942,
+      "pl_stretch": 0.0,
+      "pl_volume": 67.2407,
+      "ps_compression": 39.4609,
+      "ps_rs": 95.0955,
+      "ps_stretch": 0.0,
+      "ps_volume": 32.7967
+    },
+    "side": "short",
+    "symbol": "IREN"
   }
 ]
