@@ -430,5 +430,53 @@
     },
     "side": "short",
     "symbol": "IREN"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-23",
+    "pillars": {
+      "pl_compression": 14.012,
+      "pl_rs": 93.0128,
+      "pl_stretch": 29.8073,
+      "pl_volume": 94.2524,
+      "ps_compression": 14.012,
+      "ps_rs": 7.0248,
+      "ps_stretch": 0.0,
+      "ps_volume": 5.7851
+    },
+    "side": "long",
+    "symbol": "SPCX"
+  },
+  {
+    "bucket": "WNS",
+    "date": "2026-12-23",
+    "pillars": {
+      "pl_compression": 74.2675,
+      "pl_rs": 0.9767,
+      "pl_stretch": 0.0,
+      "pl_volume": 15.1014,
+      "ps_compression": 74.2675,
+      "ps_rs": 99.0609,
+      "ps_stretch": 0.0,
+      "ps_volume": 84.9361
+    },
+    "side": "short",
+    "symbol": "MSTR"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-23",
+    "pillars": {
+      "pl_compression": 3.456,
+      "pl_rs": 90.3832,
+      "pl_stretch": 56.4206,
+      "pl_volume": 84.7483,
+      "ps_compression": 3.456,
+      "ps_rs": 9.6544,
+      "ps_stretch": 0.0,
+      "ps_volume": 15.2893
+    },
+    "side": "long",
+    "symbol": "MP"
   }
 ]
