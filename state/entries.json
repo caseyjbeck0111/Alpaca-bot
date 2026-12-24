@@ -478,5 +478,53 @@
     },
     "side": "long",
     "symbol": "MP"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-24",
+    "pillars": {
+      "pl_compression": 25.5183,
+      "pl_rs": 36.5247,
+      "pl_stretch": 0.0,
+      "pl_volume": 84.0181,
+      "ps_compression": 25.5183,
+      "ps_rs": 63.513,
+      "ps_stretch": 0.0,
+      "ps_volume": 16.0196
+    },
+    "side": "long",
+    "symbol": "IREN"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-24",
+    "pillars": {
+      "pl_compression": 66.0008,
+      "pl_rs": 1.1308,
+      "pl_stretch": 0.0,
+      "pl_volume": 11.6849,
+      "ps_compression": 66.0008,
+      "ps_rs": 98.9069,
+      "ps_stretch": 0.0,
+      "ps_volume": 88.3528
+    },
+    "side": "long",
+    "symbol": "MSTR"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-24",
+    "pillars": {
+      "pl_compression": 12.4764,
+      "pl_rs": 3.4678,
+      "pl_stretch": 0.0,
+      "pl_volume": 82.8873,
+      "ps_compression": 12.4764,
+      "ps_rs": 96.5699,
+      "ps_stretch": 14.5575,
+      "ps_volume": 17.1504
+    },
+    "side": "long",
+    "symbol": "USAR"
   }
 ]
