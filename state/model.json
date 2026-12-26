@@ -53,11 +53,11 @@
     }
   },
   "swing_trades_used": 8,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "weights": {
-    "compression": 0.2047,
+    "compression": 0.2048,
     "rs": 0.2786,
-    "stretch": 0.2047,
+    "stretch": 0.2048,
     "volume": 0.3119
   }
 }
