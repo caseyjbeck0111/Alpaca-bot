@@ -526,5 +526,37 @@
     },
     "side": "long",
     "symbol": "USAR"
+  },
+  {
+    "bucket": "SWS",
+    "date": "2026-12-29",
+    "pillars": {
+      "pl_compression": 98.9426,
+      "pl_rs": 26.3973,
+      "pl_stretch": 1.7811,
+      "pl_volume": 20.6571,
+      "ps_compression": 98.9426,
+      "ps_rs": 73.6405,
+      "ps_stretch": 98.2189,
+      "ps_volume": 79.3807
+    },
+    "side": "short",
+    "symbol": "MFG"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-29",
+    "pillars": {
+      "pl_compression": 0.6042,
+      "pl_rs": 92.7115,
+      "pl_stretch": 70.7392,
+      "pl_volume": 97.5453,
+      "ps_compression": 0.6042,
+      "ps_rs": 7.3263,
+      "ps_stretch": 29.2608,
+      "ps_volume": 2.4924
+    },
+    "side": "long",
+    "symbol": "USAR"
   }
 ]
