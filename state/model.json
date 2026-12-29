@@ -1,9 +1,9 @@
 {
   "pillar_ic_40d": {
-    "compression": 0.0074,
-    "rs": 0.0248,
-    "stretch": -0.016,
-    "volume": 0.0314
+    "compression": 0.0047,
+    "rs": 0.0283,
+    "stretch": -0.0147,
+    "volume": 0.0355
   },
   "pillar_pf_swing": null,
   "probe": {
@@ -21,11 +21,11 @@
     },
     "SWL": {
       "label": "Swing long (IN_BUY_ZONE)",
-      "last15_pf": 0.2,
-      "pnl": -148.59,
-      "profit_factor": 0.2,
-      "trades": 7,
-      "win_rate": 0.143
+      "last15_pf": 0.39,
+      "pnl": -114.06,
+      "profit_factor": 0.39,
+      "trades": 10,
+      "win_rate": 0.4
     },
     "SWS": {
       "label": "Swing short (WEAK_TREND)",
@@ -37,11 +37,11 @@
     },
     "WNL": {
       "label": "Intraday momentum long (WIDENET_LONG)",
-      "last15_pf": 0.12,
-      "pnl": -72.25,
-      "profit_factor": 0.63,
-      "trades": 45,
-      "win_rate": 0.333
+      "last15_pf": 1.0,
+      "pnl": -45.96,
+      "profit_factor": 0.8,
+      "trades": 55,
+      "win_rate": 0.382
     },
     "WNS": {
       "label": "Intraday momentum short (WIDENET_SHORT)",
@@ -52,12 +52,12 @@
       "win_rate": 0.591
     }
   },
-  "swing_trades_used": 8,
-  "updated": "2026-12-25",
+  "swing_trades_used": 11,
+  "updated": "2026-12-28",
   "weights": {
-    "compression": 0.2048,
-    "rs": 0.2786,
-    "stretch": 0.2048,
-    "volume": 0.3119
+    "compression": 0.1952,
+    "rs": 0.2869,
+    "stretch": 0.1952,
+    "volume": 0.3226
   }
 }
