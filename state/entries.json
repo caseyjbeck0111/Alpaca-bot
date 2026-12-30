@@ -558,5 +558,85 @@
     },
     "side": "long",
     "symbol": "USAR"
+  },
+  {
+    "bucket": "SWS",
+    "date": "2026-12-30",
+    "pillars": {
+      "pl_compression": 90.7162,
+      "pl_rs": 9.928,
+      "pl_stretch": 0.0,
+      "pl_volume": 5.3429,
+      "ps_compression": 90.7162,
+      "ps_rs": 90.1099,
+      "ps_stretch": 86.9335,
+      "ps_volume": 94.695
+    },
+    "side": "short",
+    "symbol": "ARE"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-30",
+    "pillars": {
+      "pl_compression": 3.2588,
+      "pl_rs": 98.8253,
+      "pl_stretch": 0.0,
+      "pl_volume": 92.4214,
+      "ps_compression": 3.2588,
+      "ps_rs": 1.2126,
+      "ps_stretch": 0.0,
+      "ps_volume": 7.6165
+    },
+    "side": "long",
+    "symbol": "BB"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-30",
+    "pillars": {
+      "pl_compression": 11.2922,
+      "pl_rs": 95.5286,
+      "pl_stretch": 88.2181,
+      "pl_volume": 69.6476,
+      "ps_compression": 11.2922,
+      "ps_rs": 4.5093,
+      "ps_stretch": 0.0,
+      "ps_volume": 30.3903
+    },
+    "side": "long",
+    "symbol": "IONQ"
+  },
+  {
+    "bucket": "SWS",
+    "date": "2026-12-30",
+    "pillars": {
+      "pl_compression": 94.9223,
+      "pl_rs": 11.33,
+      "pl_stretch": 0.0,
+      "pl_volume": 15.3467,
+      "ps_compression": 94.9223,
+      "ps_rs": 88.7078,
+      "ps_stretch": 98.2633,
+      "ps_volume": 84.6912
+    },
+    "side": "short",
+    "symbol": "PAX"
+  },
+  {
+    "bucket": "SWS",
+    "date": "2026-12-30",
+    "pillars": {
+      "pl_compression": 93.7476,
+      "pl_rs": 2.122,
+      "pl_stretch": 0.0,
+      "pl_volume": 17.7719,
+      "ps_compression": 93.7476,
+      "ps_rs": 97.9159,
+      "ps_stretch": 72.0529,
+      "ps_volume": 82.266
+    },
+    "side": "short",
+    "symbol": "ABSI"
   }
 ]
