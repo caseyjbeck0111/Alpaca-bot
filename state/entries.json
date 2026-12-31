@@ -638,5 +638,53 @@
     },
     "side": "short",
     "symbol": "ABSI"
+  },
+  {
+    "bucket": "WNL",
+    "date": "2026-12-31",
+    "pillars": {
+      "pl_compression": 0.6471,
+      "pl_rs": 87.2478,
+      "pl_stretch": 92.568,
+      "pl_volume": 79.3681,
+      "ps_compression": 0.6471,
+      "ps_rs": 12.7903,
+      "ps_stretch": 7.432,
+      "ps_volume": 20.67
+    },
+    "side": "long",
+    "symbol": "FCX"
+  },
+  {
+    "bucket": "WNS",
+    "date": "2026-12-31",
+    "pillars": {
+      "pl_compression": 7.9178,
+      "pl_rs": 95.1275,
+      "pl_stretch": 89.288,
+      "pl_volume": 77.0461,
+      "ps_compression": 7.9178,
+      "ps_rs": 4.9105,
+      "ps_stretch": 0.0,
+      "ps_volume": 22.992
+    },
+    "side": "short",
+    "symbol": "IONQ"
+  },
+  {
+    "bucket": "SWL",
+    "date": "2026-12-31",
+    "pillars": {
+      "pl_compression": 96.3076,
+      "pl_rs": 94.0617,
+      "pl_stretch": 59.9619,
+      "pl_volume": 94.1378,
+      "ps_compression": 96.3076,
+      "ps_rs": 5.9764,
+      "ps_stretch": 0.0,
+      "ps_volume": 5.9003
+    },
+    "side": "long",
+    "symbol": "GM"
   }
 ]
